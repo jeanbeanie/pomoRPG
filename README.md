@@ -6,6 +6,8 @@
 
 PomoRPG is a gamified pomodoro productivity tool inspired by Role Playing Games (RPGs). Start a timer dedicated to completing tasks without distraction. When the session ends, your loyal adventurer's expedition is tallied up: monsters defeated, XP earned, and a boss fight every few sessions. Staying focused rewards you with experience points (XP).
 
+[Play the live site here!](https://jeanbeanie.github.io/pomoRPG/)
+
 **Current Version:** 0.7.0
 
 ## Features
