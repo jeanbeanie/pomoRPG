@@ -1,15 +1,22 @@
 # Changelog
 
 ## Unreleased
+
+## v0.7.0 - December 16, 2026
 ### Added
 - Real end of session alerts (chime sound + OS notification)
 - Document title now flashes when a session ends and the tab isn't focused
+- Boss fights are recorded in the adventure log
 ### Fixed
-- GitHub Pages deploy workflow could get stuck queued indefinitely; added a configure-pages step
+- GitHub Pages deploy workflow could get stuck queued indefinitely, added a configure-pages step
+- Timer no longer drifts after a backgrounded tab or system sleep, it now counts down to a real end timestamp
+- localStorage write failures (quota, private mode) no longer throw
 ### Changed
 - Save format bumped to v3, old skill tree data is dropped on load
+- CI now also builds on pull requests, deploy still only runs on push to main
 ### Removed
 - Skill tree and skill points, pending a rebuild
+- Unused early components and Vite boilerplate
 
 ## v0.6.0 - May 10, 2026
 ### Added

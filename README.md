@@ -4,36 +4,53 @@
 
 ## Overview
 
-PomoRPG is a gamified pomodoro productivity tool inspired by Role Playing Games (RPGs). Set a timer dedicated to completing tasks without distraction while your loyal adventurer battles monsters and completes quests in the background. Staying focused rewards you with experience points (XP).
+PomoRPG is a gamified pomodoro productivity tool inspired by Role Playing Games (RPGs). Start a timer dedicated to completing tasks without distraction. When the session ends, your loyal adventurer's expedition is tallied up: monsters defeated, XP earned, and a boss fight every few sessions. Staying focused rewards you with experience points (XP).
 
 [Play the live site here!](https://jeanbeanie.github.io/pomoRPG/)
 
-**Current Version:** 0.6.0
+**Current Version:** 0.7.0
 
 ## Features
 
-- **Pomodoro Timer** - Focus sessions with customizable work/break intervals
-- **XP System** - Earn experience points for completed pomodoro cycles
-- **Adventure System** - Your adventurer battles monsters while you work
-- **Boss Battles** - Every 4 pomodoro cycles triggers special encounters with bonus rewards
-- **Streak Tracking** - Monitor and maintain daily consistency
-- **Adventure Log** - Review your progress and achievements
+- **Pomodoro Timer**: 25 minute focus sessions with start, pause and reset, plus an optional auto-start for the next session
+- **XP System**: Earn 10 XP for each completed session
+- **Adventurer**: A character with a level, attack and speed. Each session earns character XP, and you pick an upgrade at every break
+- **Adventure System**: When a session ends, your adventurer's run is worked out from the session length and their attack: enemies defeated, gold and character XP
+- **Boss Battles**: Every 4 completed sessions your adventurer faces a random boss. The result is a win or a loss based on attack, shown in the break summary and recorded in the adventure log. There are no boss rewards yet
+- **Streak Tracking**: Daily streak and best streak shown on the home screen
+- **Adventure Log**: The latest entry on the home screen, expandable to the last 10. The most recent 200 are kept
+- **Alerts**: Optional chime and OS notification when a session ends
+- **Dark Mode**: Toggle on the home screen
+- **Installable**: Works as a PWA, with your save kept in the browser
 
 ## How to Use
 
-1. **Choose Your Quest** - Select a project or task you want to work on
-2. **Start Your Timer** - Set a pomodoro (default: 25 minutes) and work without distractions
-3. **Adventure Unfolds** - Your adventurer battles monsters while you maintain focus
-4. **Earn Rewards** - Complete the cycle to earn XP and check your adventure log
-5. **Face Bosses** - Every 4th pomodoro triggers a boss battle with bonus XP and rewards
-6. **Build Momentum** - Repeat to develop consistency and focus over time
+1. **Name Your Quest**: Type what you are working on. It is optional, a blank name is saved as "Untitled"
+2. **Start Your Timer**: Start a 25 minute focus session and work without distractions
+3. **Adventure Unfolds**: Your adventurer is out exploring while you stay focused
+4. **Earn Rewards**: When the timer ends you earn XP, see how the run went and get a new entry in your adventure log
+5. **Pick an Upgrade**: Choose an upgrade during the break, then continue
+6. **Face Bosses**: Every 4th session ends with a boss fight. For now it is a win or a loss, with no bonus
+7. **Build Momentum**: Repeat to develop consistency and focus over time
 
 ### Hardcore Mode
 
-For an extra challenge, enable hardcore mode with strict rules:
-- Fixed 5-minute break periods only
-- Timer pausing disabled
-- "Clean runs" earn special bonuses and badges in your adventure log
+Enable hardcore mode on the home screen for an extra challenge:
+- The break is a locked 5 minute timer. Continue is disabled and the break ends on its own at zero. Normal breaks have no timer
+- Pausing, resetting or ending the focus timer marks the run as not clean. Pausing is not blocked
+- A clean run earns +10 XP and a note in that session's adventure log entry
+
+## Development
+
+```bash
+npm install
+npm run dev      # dev server
+npm run build    # type check and production build
+npm run lint
+npm run preview  # preview a production build
+```
+
+Pushes to `main` are built and deployed to GitHub Pages.
 
 ## Status
 
@@ -43,14 +60,16 @@ Essential features are functional. The core loop is ready to help build consiste
 
 - [ ] Enhanced adventure log with richer flavor text
 - [ ] Project suggestions based on work history
-- [ ] Boss battle summary screens and specialized bonuses
+- [ ] Boss rewards and specialized bonuses
 - [ ] Weekly milestone bonuses for long-term goal progression
-- [ ] Full hardcore mode implementation
+- [ ] Full hardcore mode implementation, including disabling pause
 - [ ] Clean run achievement system with tiered rewards
-- [ ] Visual polish: animations and sound effects
+- [ ] Visual polish: animations and more sound effects
 - [ ] Rebuild the skill tree from scratch
 - [ ] Automated tests and a lint step in CI
 - [ ] Break up App.tsx into smaller screen components
+- [ ] Customizable focus and break durations
+- [ ] Show the adventure unfolding during a focus session, not only after it ends
 
 ## Known Issues
 
